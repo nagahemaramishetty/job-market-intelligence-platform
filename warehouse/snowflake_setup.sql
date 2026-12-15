@@ -20,3 +20,24 @@ USE DATABASE JOB_MARKET;
 
 -- 4. Check
 SHOW SCHEMAS IN DATABASE JOB_MARKET;
+
+-- 5. Bronze layer objects: file format, stage, raw table
+-- How Snowflake should read our files: JSON (one object per line)
+CREATE FILE FORMAT IF NOT EXISTS BRONZE.JSON_FORMAT
+  TYPE = JSON;
+
+-- Internal stage: Snowflake's "loading dock" for uploaded files
+CREATE STAGE IF NOT EXISTS BRONZE.RAW_STAGE
+  FILE_FORMAT = BRONZE.JSON_FORMAT;
+
+-- Bronze table: one row per job, raw JSON + lineage columns
+CREATE TABLE IF NOT EXISTS BRONZE.RAW_JOB_POSTINGS (
+    source       STRING,
+    company      STRING,
+    ingest_date  DATE,
+    file_name    STRING,
+    raw          VARIANT,
+    loaded_at    TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP()
+);
+
+SHOW TABLES IN SCHEMA BRONZE;
