@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: JOB_MARKET
+    schema: BRONZE
+    tables:
+      - name: raw_job_postings
+        description: "One row per job posting per daily snapshot. Raw API JSON is in the RAW column."
+        columns:
+          - name: source
+            description: "Which API the job came from: greenhouse or lever."
+          - name: company
+            description: "Company board token, e.g. databricks."
+          - name: ingest_date
+            description: "The daily run that captured this snapshot."
+          - name: raw
+            description: "The untouched job object from the API (VARIANT)."
