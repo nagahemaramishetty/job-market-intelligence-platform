@@ -33,6 +33,3 @@ models:
       +materialized: view
     gold:
       +materialized: table
-
-flags:
-  enable_state: false
