@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_jobs
+    description: "One row per job per daily snapshot, with both sources standardized."
+    columns:
+      - name: job_key
+        description: "Surrogate key: source + source job id."
+        data_tests:
+          - not_null
+      - name: source
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["greenhouse", "lever"]
+      - name: title
+        data_tests:
+          - not_null
+
+  - name: jobs
+    description: "One row per unique job: latest details plus first/last seen dates."
+    columns:
+      - name: job_key
+        description: "Unique identifier of a job across all sources."
+        data_tests:
+          - unique
+          - not_null
+      - name: is_active
+        description: "True if the job appeared in its company's most recent run."
+        data_tests:
+          - not_null
+      - name: first_seen_date
+        data_tests:
+          - not_null
