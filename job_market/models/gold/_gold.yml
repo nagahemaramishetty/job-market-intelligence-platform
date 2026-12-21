@@ -32,3 +32,25 @@ models:
                     "ML Engineer",
                     "Data / BI Analyst",
                   ]
+  - name: daily_job_trends
+    description: "One row per company per ingest day: open and new jobs."
+    columns:
+      - name: ingest_date
+        data_tests:
+          - not_null
+      - name: company
+        data_tests:
+          - not_null
+
+  - name: jobs_by_location
+    description: "One row per raw location for open data jobs."
+    columns:
+      - name: location
+        data_tests:
+          - unique
+          - not_null
+      - name: work_mode
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Remote", "Hybrid", "On-site", "Unknown"]
