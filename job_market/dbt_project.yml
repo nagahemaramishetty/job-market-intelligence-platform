@@ -28,5 +28,7 @@ models:
   job_market:
     silver:
       +materialized: view
+      +schema: SILVER
     gold:
       +materialized: table
+      +schema: GOLD
