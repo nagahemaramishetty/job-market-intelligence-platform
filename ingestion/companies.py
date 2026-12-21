@@ -2,11 +2,9 @@
 # each value is the company's board token on that platform.
 
 GREENHOUSE_COMPANIES = [
-    "databricks",
-    "tailscale",
-    "bandwidth",
-    "charterup",
-    "quinstreet",
+    "databricks", "airbnb", "stripe", "coinbase", "robinhood", "lyft", "pinterest",
+    "reddit", "tailscale", "bandwidth", "charterup", "quinstreet",
+    "dropbox", "instacart", "datadog", "affirm",
 ]
 
 LEVER_COMPANIES = [
