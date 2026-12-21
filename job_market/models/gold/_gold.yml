@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: company_hiring_summary
+    description: "One row per company: open, closed and total jobs."
+    columns:
+      - name: company
+        data_tests:
+          - unique
+          - not_null
+      - name: active_jobs
+        data_tests:
+          - not_null
+
+  - name: data_jobs
+    description: "One row per active data-related job, with a role category."
+    columns:
+      - name: job_key
+        data_tests:
+          - unique
+          - not_null
+      - name: role_category
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  [
+                    "Data Engineer",
+                    "Analytics Engineer",
+                    "Data Scientist",
+                    "ML Engineer",
+                    "Data / BI Analyst",
+                  ]
