@@ -28,3 +28,11 @@ create table if not exists bronze.job_enrichment (
     model        text        not null,
     enriched_at  timestamptz not null default now()
 );
+
+-- Embeddings of data job postings for semantic search / RAG
+create table if not exists bronze.job_embeddings (
+    job_key      text        primary key,
+    embedding    vector(768) not null,
+    model        text        not null,
+    embedded_at  timestamptz not null default now()
+);
