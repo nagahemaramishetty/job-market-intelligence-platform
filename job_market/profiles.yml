@@ -1,5 +1,5 @@
 job_market:
-  target: dev
+  target: pg
   outputs:
     dev:
       type: snowflake

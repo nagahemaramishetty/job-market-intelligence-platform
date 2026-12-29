@@ -1,17 +1,16 @@
 import html
-import json
 import logging
 import re
 import sys
 
 from dotenv import load_dotenv
 from ollama import chat
+from psycopg.types.json import Jsonb
 from pydantic import BaseModel
 
-from warehouse.snowflake_client import get_connection
+from warehouse.pg_client import get_pg_connection
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-logging.getLogger("snowflake.connector").setLevel(logging.WARNING)
 logging.getLogger("httpx").setLevel(logging.WARNING)
 
 MODEL = "llama3.2:3b"
@@ -25,19 +24,19 @@ If no technical skills are mentioned, return an empty list."""
 
 PENDING_JOBS_SQL = """
 select d.job_key, d.title, j.description_html
-from JOB_MARKET.GOLD.DATA_JOBS d
-join JOB_MARKET.SILVER.JOBS j
+from gold.data_jobs d
+join silver.jobs j
   on d.job_key = j.job_key
 where not exists (
     select 1
-    from JOB_MARKET.BRONZE.JOB_ENRICHMENT e
+    from bronze.job_enrichment e
     where e.job_key = d.job_key
 )
 """
 
 INSERT_SQL = """
-insert into JOB_MARKET.BRONZE.JOB_ENRICHMENT (job_key, skills, model)
-select %s, parse_json(%s), %s
+insert into bronze.job_enrichment (job_key, skills, model)
+values (%s, %s, %s)
 """
 
 
@@ -56,12 +55,9 @@ def clean_html(raw):
 
 
 def fetch_pending_jobs(conn):
-    cur = conn.cursor()
-    try:
+    with conn.cursor() as cur:
         cur.execute(PENDING_JOBS_SQL)
         return cur.fetchall()
-    finally:
-        cur.close()
 
 
 def extract_skills(title, description):
@@ -78,19 +74,15 @@ def extract_skills(title, description):
 
 
 def save_skills(conn, job_key, skills):
-    cur = conn.cursor()
-    try:
-        cur.execute(INSERT_SQL, (job_key, json.dumps(skills), MODEL))
-    finally:
-        cur.close()
+    with conn.cursor() as cur:
+        cur.execute(INSERT_SQL, (job_key, Jsonb(skills), MODEL))
 
 
 def main():
     load_dotenv()
     limit = int(sys.argv[1]) if len(sys.argv) > 1 else None
 
-    conn = get_connection()
-    try:
+    with get_pg_connection() as conn:
         jobs = fetch_pending_jobs(conn)
         if limit:
             jobs = jobs[:limit]
@@ -108,8 +100,6 @@ def main():
                 logging.error("[%d/%d] %s failed: %s", i, len(jobs), job_key, e)
 
         logging.info("done: %d succeeded, %d failed", succeeded, failed)
-    finally:
-        conn.close()
 
 
 if __name__ == "__main__":
