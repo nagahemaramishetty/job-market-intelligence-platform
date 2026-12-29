@@ -54,3 +54,10 @@ models:
           - accepted_values:
               arguments:
                 values: ["Remote", "Hybrid", "On-site", "Unknown"]
+  - name: skill_demand
+    description: "One row per skill: open data jobs mentioning it and % of all open data jobs."
+    columns:
+      - name: skill
+        data_tests:
+          - unique
+          - not_null

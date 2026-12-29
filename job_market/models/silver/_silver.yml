@@ -33,3 +33,12 @@ models:
       - name: first_seen_date
         data_tests:
           - not_null
+
+  - name: stg_job_skills
+    columns:
+      - name: job_key
+        data_tests:
+          - not_null
+      - name: skill
+        data_tests:
+          - not_null

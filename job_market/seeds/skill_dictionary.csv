@@ -1,0 +1,104 @@
+raw_skill,skill,category
+python,Python,Language
+sql,SQL,Language
+r,R,Language
+java,Java,Language
+scala,Scala,Language
+c++,C++,Language
+go,Go,Language
+golang,Go,Language
+kotlin,Kotlin,Language
+rust,Rust,Language
+ruby,Ruby,Language
+spark,Spark,Data Processing
+apache spark,Spark,Data Processing
+pyspark,Spark,Data Processing
+spark sql,Spark,Data Processing
+hadoop,Hadoop,Data Processing
+hive,Hive,Data Processing
+flink,Flink,Data Processing
+apache flink,Flink,Data Processing
+kafka,Kafka,Data Processing
+beam,Apache Beam,Data Processing
+apache beam,Apache Beam,Data Processing
+dask,Dask,Data Processing
+ray,Ray,Data Processing
+pandas,Pandas,Data Processing
+numpy,NumPy,Data Processing
+presto,Presto,Data Processing
+trino,Trino,Data Processing
+dbt,dbt,Transformation
+airflow,Airflow,Orchestration
+apache airflow 2.0,Airflow,Orchestration
+astronomer,Airflow,Orchestration
+snowflake,Snowflake,Warehouse & Database
+bigquery,BigQuery,Warehouse & Database
+databricks,Databricks,Warehouse & Database
+databricks platform,Databricks,Warehouse & Database
+delta lake,Delta Lake,Warehouse & Database
+iceberg,Iceberg,Warehouse & Database
+unity catalog,Unity Catalog,Warehouse & Database
+mysql,MySQL,Warehouse & Database
+postgres,PostgreSQL,Warehouse & Database
+redis,Redis,Warehouse & Database
+elasticsearch,Elasticsearch,Warehouse & Database
+neo4j,Neo4j,Warehouse & Database
+pinot,Apache Pinot,Warehouse & Database
+pinecone,Pinecone,Warehouse & Database
+weaviate,Weaviate,Warehouse & Database
+aws,AWS,Cloud
+s3,AWS,Cloud
+aws bedrock,AWS,Cloud
+gcp,GCP,Cloud
+vertex ai,GCP,Cloud
+azure,Azure,Cloud
+pytorch,PyTorch,ML Framework
+pytorch distributed,PyTorch,ML Framework
+tensorflow,TensorFlow,ML Framework
+keras/tensorflow,TensorFlow,ML Framework
+keras,Keras,ML Framework
+jax,JAX,ML Framework
+scikit-learn,scikit-learn,ML Framework
+xgboost,XGBoost,ML Framework
+lightgbm,LightGBM,ML Framework
+catboost,CatBoost,ML Framework
+hugging face transformers,Hugging Face,ML Framework
+huggingface,Hugging Face,ML Framework
+spacy,spaCy,ML Framework
+nltk,NLTK,ML Framework
+mlflow,MLflow,MLOps
+kubeflow,Kubeflow,MLOps
+wandb,Weights & Biases,MLOps
+tecton,Tecton,MLOps
+triton,Triton,MLOps
+tensorrt,TensorRT,MLOps
+onnx runtime,ONNX Runtime,MLOps
+cuda,CUDA,MLOps
+langchain,LangChain,LLM Tools
+langgraph,LangGraph,LLM Tools
+langsmith,LangSmith,LLM Tools
+openai,OpenAI,LLM Tools
+claude,Claude,LLM Tools
+gemini,Gemini,LLM Tools
+cursor,Cursor,AI Coding Tools
+claude code,Claude Code,AI Coding Tools
+codex,Codex,AI Coding Tools
+copilot,GitHub Copilot,AI Coding Tools
+docker,Docker,DevOps
+kubernetes,Kubernetes,DevOps
+k8s,Kubernetes,DevOps
+terraform,Terraform,DevOps
+ansible,Ansible,DevOps
+argocd,Argo CD,DevOps
+git,Git,DevOps
+github,Git,DevOps
+github actions,GitHub Actions,DevOps
+linux,Linux,DevOps
+prometheus,Prometheus,DevOps
+datadog,Datadog,DevOps
+tableau,Tableau,BI
+looker,Looker,BI
+superset,Superset,BI
+hex,Hex,BI
+ms excel,Excel,BI
+pydantic,Pydantic,Language
