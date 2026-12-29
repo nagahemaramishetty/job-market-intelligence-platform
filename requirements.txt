@@ -1,6 +1,7 @@
 aenum==3.1.18
 agate==1.9.1
 annotated-types==0.8.0
+anyio==4.16.0
 attrs==26.1.0
 Authlib==1.9.11
 babel==2.19.0
@@ -22,6 +23,9 @@ dbt-snowflake==1.12.6
 dbt-state==2.70.1
 deepdiff==8.6.2
 grpcio==1.86.1
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.29.0
 humanize==4.17.0
 idna==3.21
 importlib_metadata==10.2.0
@@ -40,6 +44,7 @@ metricflow==0.214.0
 more-itertools==10.8.0
 msgpack==1.2.4
 networkx==3.7
+ollama==0.6.5
 opentelemetry-api==1.46.1
 orderly-set==5.5.0
 packaging==26.4
