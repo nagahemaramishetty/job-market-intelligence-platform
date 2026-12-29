@@ -32,6 +32,20 @@ models:
                     "ML Engineer",
                     "Data / BI Analyst",
                   ]
+      - name: seniority
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  [
+                    "Intern",
+                    "Junior",
+                    "Mid",
+                    "Senior",
+                    "Staff+",
+                    "Manager",
+                    "Not specified",
+                  ]
   - name: daily_job_trends
     description: "One row per company per ingest day: open and new jobs."
     columns:
@@ -55,9 +69,19 @@ models:
               arguments:
                 values: ["Remote", "Hybrid", "On-site", "Unknown"]
   - name: skill_demand
-    description: "One row per skill: open data jobs mentioning it and % of all open data jobs."
+    description: "One row per role_category per skill (plus 'All Data Roles'): open jobs mentioning it and % of that role's jobs."
     columns:
+      - name: role_skill_key
+        data_tests:
+          - unique
+          - not_null
       - name: skill
+        data_tests:
+          - not_null
+  - name: seniority_breakdown
+    description: "One row per role_category per seniority (plus 'All Data Roles'): open job counts."
+    columns:
+      - name: role_seniority_key
         data_tests:
           - unique
           - not_null
