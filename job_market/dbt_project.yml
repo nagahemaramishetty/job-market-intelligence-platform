@@ -28,11 +28,11 @@ models:
   job_market:
     silver:
       +materialized: view
-      +schema: SILVER
+      +schema: silver
     gold:
       +materialized: table
-      +schema: GOLD
+      +schema: gold
 
 seeds:
   job_market:
-    +schema: SILVER
+    +schema: silver

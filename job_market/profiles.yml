@@ -11,3 +11,12 @@ job_market:
       private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH') }}"
       schema: SILVER
       threads: 4
+    pg:
+      type: postgres
+      host: "{{ env_var('PG_HOST') }}"
+      port: "{{ env_var('PG_PORT') | int }}"
+      user: "{{ env_var('PG_USER') }}"
+      password: "{{ env_var('PG_PASSWORD', '') }}"
+      dbname: "{{ env_var('PG_DATABASE') }}"
+      schema: silver
+      threads: 4

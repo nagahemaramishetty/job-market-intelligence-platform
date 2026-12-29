@@ -2,8 +2,8 @@ version: 2
 
 sources:
   - name: bronze
-    database: JOB_MARKET
-    schema: BRONZE
+    database: "{{ target.database }}"
+    schema: bronze
     tables:
       - name: raw_job_postings
         description: "One row per job posting per daily snapshot. Raw API JSON is in the RAW column."

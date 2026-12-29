@@ -61,4 +61,4 @@ where role_category is not null
   and lower(title) not like '%product manager%'
   and lower(title) not like '%program manager%'
   and lower(title) not like '%solutions architect%'
-  and lower(title) not like '%developer advocate%'
+  and lower(title) not like '%developer advocate%'  
