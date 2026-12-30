@@ -18,3 +18,4 @@ sources:
             description: "The untouched job object from the API (VARIANT)."
       - name: job_enrichment
         description: "Raw LLM skill extraction output, one row per enriched job."
+      - name: job_sightings

@@ -4,7 +4,7 @@ with daily_open as (
         ingest_date,
         company,
         count(*) as open_jobs
-    from {{ ref('stg_jobs') }}
+    from {{ ref('stg_job_sightings') }}
     group by ingest_date, company
 
 ),
@@ -25,7 +25,7 @@ company_start as (
     select
         company,
         min(ingest_date) as tracking_start_date
-    from {{ ref('stg_jobs') }}
+    from {{ ref('stg_job_sightings') }}
     group by company
 
 )

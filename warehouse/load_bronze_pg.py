@@ -16,7 +16,15 @@ RAW_DIR = Path("data/raw")
 INSERT_JOB_SQL = """
 insert into bronze.raw_job_postings (source, company, ingest_date, file_name, raw)
 values (%s, %s, %s, %s, %s)
+on conflict (source, job_id, content_hash) do nothing
 """
+DELETE_SIGHTINGS_SQL = "delete from bronze.job_sightings where source = %s and company = %s and ingest_date = %s"
+INSERT_SIGHTING_SQL = """
+insert into bronze.job_sightings (source, company, job_id, ingest_date)
+values (%s, %s, %s, %s)
+on conflict do nothing
+"""
+COUNT_VERSIONS_SQL = "select count(*) from bronze.raw_job_postings where file_name = %s"
 DELETE_FILE_SQL = "delete from bronze.raw_job_postings where file_name = %s"
 UPSERT_LOG_SQL = """
 insert into bronze.load_log (file_name, rows_loaded, file_hash)
@@ -45,14 +53,19 @@ def extract_jobs(source, payload):
 
 def load_file(conn, path, content_hash):
     source, ingest_date, company = path.parts[-3], path.parts[-2], path.stem
+    key = file_key(path)
     jobs = extract_jobs(source, json.loads(path.read_text()))
-    rows = [(source, company, ingest_date, file_key(path), Jsonb(job)) for job in jobs]
+    rows = [(source, company, ingest_date, key, Jsonb(job)) for job in jobs]
+    seen = [(source, company, str(job["id"]), ingest_date) for job in jobs]
     with conn.transaction():
         with conn.cursor() as cur:
-            cur.execute(DELETE_FILE_SQL, (file_key(path),))
+            cur.execute(DELETE_FILE_SQL, (key,))
             cur.executemany(INSERT_JOB_SQL, rows)
-            cur.execute(UPSERT_LOG_SQL, (file_key(path), len(rows), content_hash))
-    return len(rows)
+            cur.execute(DELETE_SIGHTINGS_SQL, (source, company, ingest_date))
+            cur.executemany(INSERT_SIGHTING_SQL, seen)
+            cur.execute(UPSERT_LOG_SQL, (key, len(rows), content_hash))
+            versions = cur.execute(COUNT_VERSIONS_SQL, (key,)).fetchone()[0]
+    return len(rows), versions
 
 
 def main():
@@ -71,13 +84,13 @@ def main():
             if known.get(key) == content_hash:
                 skipped += 1
                 continue
-            rows = load_file(conn, path, content_hash)
+            rows, versions = load_file(conn, path, content_hash)
             if key in known:
                 changed += 1
-                logging.info("reloaded %s (content changed, %d jobs)", key, rows)
+                logging.info("reloaded %s (%d jobs, %d new versions)", key, rows, versions)
             else:
                 new += 1
-                logging.info("loaded %s (%d jobs)", key, rows)
+                logging.info("loaded %s (%d jobs, %d new versions)", key, rows, versions)
 
         logging.info("done: %d new, %d reloaded, %d unchanged (skipped)", new, changed, skipped)
 
