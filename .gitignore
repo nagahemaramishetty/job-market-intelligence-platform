@@ -17,4 +17,4 @@ data/*
 .DS_Store
 
 # ---------- dbt ----------
-.user.yml
+.user.yml.github/modernize/

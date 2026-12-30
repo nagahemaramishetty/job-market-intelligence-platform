@@ -20,3 +20,13 @@ job_market:
       dbname: "{{ env_var('PG_DATABASE') }}"
       schema: silver
       threads: 4
+    supabase:
+      type: postgres
+      host: "{{ env_var('SUPABASE_HOST') }}"
+      port: "{{ env_var('SUPABASE_PORT') | int }}"
+      user: "{{ env_var('SUPABASE_USER') }}"
+      password: "{{ env_var('SUPABASE_DB_PASSWORD') }}"
+      dbname: "{{ env_var('SUPABASE_DB') }}"
+      schema: silver
+      threads: 4
+      sslmode: require
