@@ -21,6 +21,7 @@ group by j.job_key, j.description_html
 PROMPT = """Answer the question using ONLY the job postings below.
 Refer to jobs by title and company. If they don't answer the question, say so.
 Never make up jobs, salaries or requirements.
+Only include a job if its own posting text clearly supports it, and cite it as [n].
 
 {context}
 

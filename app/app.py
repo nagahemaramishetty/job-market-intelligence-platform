@@ -4,6 +4,7 @@ import streamlit as st
 from dotenv import load_dotenv
 
 from warehouse.pg_client import get_pg_connection
+from ai.ask_jobs import ask
 
 load_dotenv()
 st.set_page_config(page_title="Job Market Intelligence", layout="wide")
@@ -16,6 +17,9 @@ def query(sql, params=None):
         cols = [c.name for c in cur.description]
         return pd.DataFrame(cur.fetchall(), columns=cols)
 
+@st.cache_data(show_spinner=False)
+def cached_ask(question):
+    return ask(question)
 
 jobs = query("select title, company, location, role_category, seniority, job_url from gold.data_jobs")
 active = query("select count(*) as n from silver.jobs where is_active").n[0]
@@ -48,7 +52,7 @@ c1.metric("Active postings tracked", f"{active:,}")
 c2.metric("Data roles", len(jobs))
 c3.metric("Companies hiring for data", jobs.company.nunique())
 
-tab_jobs, tab_skills, tab_trends, tab_cos = st.tabs(["Jobs", "Skills", "Trends", "Companies"])
+tab_jobs, tab_skills, tab_trends, tab_cos, tab_ask = st.tabs(["Jobs", "Skills", "Trends", "Companies", "Ask"])
 
 with tab_jobs:
     f1, f2, f3 = st.columns(3)
@@ -107,3 +111,15 @@ with tab_cos:
     per_co = jobs.groupby("company").size().rename("data_roles").reset_index()
     table = companies.merge(per_co, on="company", how="left").fillna({"data_roles": 0})
     st.dataframe(table.astype({"data_roles": int}), hide_index=True, width="stretch")
+
+with tab_ask:
+    st.caption("Ask open-ended questions about the postings. "
+               "For exact filters (a specific skill, company or level), the Jobs tab is more reliable.")
+    question = st.text_input("Question", placeholder="Which jobs involve building recommendation systems?")
+    if question:
+        with st.spinner("Searching postings and asking the local LLM..."):
+            answer, hits = cached_ask(question)
+        st.markdown(answer)
+        st.markdown("**Sources**")
+        for i, (_, title, company, location, level, url, sim) in enumerate(hits, 1):
+            st.markdown(f"[{i}] [{title}]({url}) · {company} · {location} · match {sim:.2f}")
